@@ -5,6 +5,11 @@
   .hb-grup{font-size:.78rem;font-weight:700;color:#5E6E82;margin:8px 0 4px;}
   .tek .suz button.hb-tum{background:#EEF1FB;}
   .gizli{display:none!important;}
+  .ses-satir{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:7px 0;border-bottom:1px dashed #D8DEE9;}
+  .ses-satir:last-child{border-bottom:0;}
+  .ses-ad{min-width:118px;font-weight:800;font-size:.9rem;color:#1E2A3A;}
+  .tek .suz.ses-kutu button.hb-tum{background:var(--purple);color:#fff;}
+  .ses-not{font-size:.75rem;color:#5E6E82;margin:6px 0 0;}
 </style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -116,6 +121,8 @@
     <button data-f="Yazdırma">Yazdırmalar</button>
   </div>
   <div class="tek" id="tek">
+    <div class="tek-grup" id="sesGrup"><div class="tek-baslik">Ses ses · fasikül, el işi ve okuma kitapçığı yan yana</div><div id="sesListe"></div>
+      <p class="ses-not">“Hepsi bir arada” düğmesi o sesin fasikül, el işi ve (R sesinden itibaren) okuma kitapçığı kayıtlarını tek listede gösterir: açılmalar, ön izlemeler, PDF/Word indirmeler.</p></div>
     <div class="tek-grup"><div class="tek-baslik">Fasiküller · tek tek</div><div class="suz" data-tur="fasikul"></div></div>
     <div class="tek-grup"><div class="tek-baslik">Okuma Kitapçıkları · tek tek</div><div class="suz" data-tur="kitapcik"></div></div>
     <div class="tek-grup"><div class="tek-baslik">Tatil Ödevleri · tek tek</div><div class="suz" data-tur="tatil"></div></div>
@@ -148,6 +155,21 @@
 
 <p class="not">Not: 1 Kasım 2026'dan önceki kayıtlarda ana sayfadaki bütün indirmeler tek satırda ("Çalışma Kâğıtları ve Pano Setleri – PDF") toplanıyordu. O eski satırlar ayrıştırılamaz; yeni kayıtlar isim isim gelir.</p>
 <script>
+/* Bir kaydın hangi sese ait olduğunu bulur: "r-sesi-fasikul" → "r", "1-sinif-k-u-harfi-el-isi" → "k-u",
+   okuma kitapçığı → bir önceki kitapçığa göre yeni eklenen harf(ler). */
+window.doSesAnahtari=function(f,kitapciklar){
+  f=String(f||""); var m;
+  if((m=f.match(/^(.+)-sesi-fasikul$/))) return {k:m[1],tur:"fasikul"};
+  if((m=f.match(/^1-sinif-(.+)-harfi-(?:el-isi|tac-renkli)$/))) return {k:m[1],tur:"elisi"};
+  if((m=f.match(/^okuma-kitapcigi-(\d+)-(.+)$/))){
+    var no=+m[1], harf=m[2].split("-"), once=[];
+    (kitapciklar||[]).forEach(function(x){var y=String(x).match(/^okuma-kitapcigi-(\d+)-(.+)$/);if(y&&+y[1]===no-1)once=y[2].split("-");});
+    var yeni=harf.filter(function(c){return once.indexOf(c)<0;});
+    if(!once.length&&no>1) yeni=harf.slice(-1);
+    return {k:yeni.join("-"),tur:"kitapcik",harfler:yeni};
+  }
+  return null;
+};
 (function(){
   var kok="https://dijitalogretmen.goatcounter.com/";
   var p=document.getElementById("panel");
@@ -208,6 +230,45 @@
       var b=document.createElement("button");
       b.setAttribute("data-f",k); b.textContent=x[1];
       kutu.appendChild(b);
+    });
+    sesDiz(liste);
+  }
+  /* Ses ses satırlar: her sesin fasikülü, el işi ve okuma kitapçığı yan yana; en yeni ses en üstte. */
+  function sesDiz(liste){
+    var yer=document.getElementById("sesListe"); if(!yer) return;
+    yer.innerHTML="";
+    var kitaplar=liste.filter(function(x){return /^okuma-kitapcigi-/.test(x[0]);}).map(function(x){return x[0];});
+    var sira=[], ses={};
+    liste.forEach(function(x){
+      var a=window.doSesAnahtari(x[0],kitaplar); if(!a||!a.k) return;
+      var key=a.k;
+      if(a.tur==="kitapcik"&&!ses[key]){
+        /* "a-n-e" gibi birden çok yeni harf: son harfin satırına (ya da ortak satıra) eklenir */
+        var son=a.harfler[a.harfler.length-1];
+        for(var s in ses){ if(s.split("-").indexOf(son)>-1){ key=s; break; } }
+      }
+      if(!ses[key]){ ses[key]={ad:"",fasikul:[],elisi:[],kitapcik:[]}; sira.push(key); }
+      ses[key][a.tur].push(x);
+      if(a.tur==="fasikul") ses[key].ad=String(x[1]).replace(/\s*Fasikülü.*$/,"");
+    });
+    sira.reverse().forEach(function(key){
+      var s=ses[key]; if(!s.fasikul.length&&!s.elisi.length) return;
+      var harfler=key.split("-").map(function(c){return c.toLocaleUpperCase("tr");});
+      var ad=s.ad||(harfler.length>1?harfler.join(" ve ")+" Sesleri":harfler[0]+" Sesi");
+      var satir=document.createElement("div"); satir.className="ses-satir";
+      var e=document.createElement("div"); e.className="ses-ad"; e.textContent=ad; satir.appendChild(e);
+      var kutu=document.createElement("div"); kutu.className="suz ses-kutu"; satir.appendChild(kutu);
+      var hepsi=document.createElement("button"); hepsi.className="hb-tum";
+      hepsi.setAttribute("data-f",harfler.length>1?harfler[harfler.length-1]+" Sesleri":harfler[0]+" Sesi");
+      hepsi.textContent="Hepsi bir arada"; kutu.appendChild(hepsi);
+      [["fasikul","Fasikül"],["elisi","El işi"],["kitapcik","Okuma kitapçığı"]].forEach(function(t){
+        s[t[0]].forEach(function(x,i){
+          var b=document.createElement("button"); b.setAttribute("data-f",x[0]);
+          var ek=t[0]==="elisi"&&/tac-renkli/.test(x[0])?"Renkli taçlar":(t[0]==="kitapcik"?String(x[1]).replace(/\s*·.*$/,""):t[1]);
+          b.textContent=ek; kutu.appendChild(b);
+        });
+      });
+      yer.appendChild(satir);
     });
   }
   /* Oyun düğmeleri de ana sayfanın Oyun Zamanı bölümünden okunur: yeni oyun eklenince burada da çıkar. */
@@ -339,8 +400,37 @@
     });
   }
   function uyar(metin,k){var m=" "+sade(metin)+" ";for(var i=0;i<k.length;i++){if(m.indexOf(" "+k[i])<0&&m.indexOf(k[i])<0)return false;}return true;}
+  /* "R", "R fasikülü", "r sesi el işi", "k ve u" gibi aramalar: o sesin bütün kayıtları (fasikül, el işi, okuma kitapçığı, değerlendirme) */
+  var SES_GENEL={"fasikul":1,"fasikulu":1,"fasikuller":1,"sesi":1,"ses":1,"sesleri":1,"harfi":1,"harf":1,"istatistik":1,"istatistigi":1,"istatistikleri":1,"ve":1,"hepsi":1};
+  function sesArama(q){
+    var w=sade(q).split(" ").filter(Boolean), harf=[], kalan=[];
+    var hamTek=String(q).toLocaleLowerCase("tr").split(/[^a-zçğıöşü]+/).filter(function(x){return x.length===1;});
+    if(!hamTek.length) return null;
+    w.forEach(function(x){ if(x.length===1) return; if(!SES_GENEL[x]) kalan.push(x.length>5?x.slice(0,Math.max(4,x.length-3)):x); });
+    harf=hamTek;
+    return {harf:harf,kalan:kalan};
+  }
+  function sesUyar(b,s,kitaplar){
+    var f=b.getAttribute("data-f")||"", a=window.doSesAnahtari(f,kitaplar);
+    var var_=false;
+    if(a&&a.k){ var ks=a.k.split("-"); var_=s.harf.some(function(h){return ks.indexOf(h)>-1;}); }
+    if(!var_){ var t=b.textContent.toLocaleLowerCase("tr"); var_=s.harf.some(function(h){return t.indexOf("("+h+" sesi)")>-1||t.indexOf(h+" sesi ")===0||t.indexOf(" "+h+" sesi")>-1;}); }
+    return var_&&(!s.kalan.length||uyar(b.textContent+" "+f.replace(/[-_]/g," "),s.kalan));
+  }
   function ara(){
     var q=(document.getElementById("hepsiAra").value||"").trim();
+    var s=q?sesArama(q):null;
+    if(s){
+      var kitaplar=Array.prototype.map.call(liste.querySelectorAll('button[data-f^="okuma-kitapcigi-"]'),function(b){return b.getAttribute("data-f");});
+      Array.prototype.forEach.call(liste.querySelectorAll(".suz button"),function(b){ b.classList.toggle("gizli",!sesUyar(b,s,kitaplar)); });
+      Array.prototype.forEach.call(liste.querySelectorAll(".hb-grup, .hb-bolum"),function(g){
+        var n=g.nextElementSibling, var_;
+        if(g.classList.contains("hb-grup")) var_=n&&n.querySelector("button:not(.gizli)");
+        else var_=!!g.parentNode.querySelector("button:not(.gizli)");
+        g.classList.toggle("gizli",!var_);
+      });
+      return;
+    }
     var k=q?kokler(q):[];
     if(q&&!k.length) k=[sade(q).trim()];
     Array.prototype.forEach.call(liste.querySelectorAll(".suz"),function(kutu){
