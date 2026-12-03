@@ -536,6 +536,8 @@
     /* Word/PDF dosyaları "dosyalar" deposunda (…/dosyalar/) olabilir: önce orada, sonra ana depoda ara */
     var adlar = ["diger", "kes-yapistir", "fasikul", "harf-atolyesi", "okuma-kitapcigi", "degerlendirme", "dilimizin-zenginlikleri", "pano", "cedes", "ogretmen-dosyalari", "tatil-odevleri", "hikaye-kitaplari"];
     var adaylar = adlar.map(function (k) { return adres.replace(/\/([^\/]*)$/, "/dosyalar/" + k + "/$1"); });
+    /* 30 Kasım 2026'dan sonraki dosyalar "dosyalar2" deposunda: önce orada ara */
+    adaylar = adlar.map(function (k) { return adres.replace(/\/([^\/]*)$/, "/dosyalar2/" + k + "/$1"); }).concat(adaylar);
     adaylar.push(adres);
     var i = 0;
     function sira() {
