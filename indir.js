@@ -444,11 +444,14 @@ window.doIndirAdi=window.doIndirAdi||function(u){var b=String(u||'').split('/').
 
   function tuvalEkle(pdf, tuval, ilk) {
     if (!tuval || tuval.width < 2 || tuval.height < 2) return false;
-    var gW = A4_W - 2 * KENAR, gH = A4_H - 2 * KENAR;
+    var yatay = tuval.width > tuval.height * 1.15;
+    var PW = yatay ? A4_H : A4_W, PH = yatay ? A4_W : A4_H;
+    var gW = PW - 2 * KENAR, gH = PH - 2 * KENAR;
     var oran = Math.min(gW / tuval.width, gH / tuval.height);
     var w = tuval.width * oran, h = tuval.height * oran;
-    if (!ilk) pdf.addPage();
-    pdf.addImage(tuval.toDataURL("image/jpeg", JPEG_KALITE), "JPEG", (A4_W - w) / 2, (A4_H - h) / 2, w, h, undefined, "FAST");
+    if (!ilk) pdf.addPage("a4", yatay ? "landscape" : "portrait");
+    else if (yatay) { pdf.addPage("a4", "landscape"); pdf.deletePage(1); }
+    pdf.addImage(tuval.toDataURL("image/jpeg", JPEG_KALITE), "JPEG", (PW - w) / 2, (PH - h) / 2, w, h, undefined, "FAST");
     return true;
   }
   function tuvaliBosalt(t) { try { t.width = 1; t.height = 1; } catch (e) {} }
