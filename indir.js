@@ -16,6 +16,8 @@
    · Dilim dilim yakalama: tablet/telefonda bellek taşmıyor, uzun sayfalar da iniyor.
    · "Dosyayı İndir" düğmeleri artık HTML (dünya simgeli dosya) kaydetmez.
    ============================================================ */
+/* Noktasız ı dosyaları (adreste "ii") anlaşılır adla iner */
+window.doIndirAdi=window.doIndirAdi||function(u){var b=String(u||'').split('/').pop().split('?')[0].split('#')[0];var m=b.match(/^(.*)\.(pdf|docx|html?)$/i);if(!m)return '';var o={'ii-sesi-fasikul':'Noktasiz-I-Sesi-Fasikulu','1-sinif-ii-harfi-el-isi':'Noktasiz-I-Sesi-El-Isi'};var e=/^htm/i.test(m[2])?'':'.'+m[2];if(o[m[1]])return o[m[1]]+e;if(/(^|-)ii(-|$)/.test(m[1]))return m[1].replace(/(^|-)ii(?=-|$)/g,'$1noktasiz-i')+e;return '';};
 (function () {
   "use strict";
   if (window.__doIndir) return;
@@ -263,6 +265,8 @@
     return kirilan.length >= 2 ? kirilan : [];
   }
   function dosyaAdi() {
+    var ozel = window.doIndirAdi && window.doIndirAdi(location.pathname);
+    if (ozel) return ozel.slice(0, 80) + SEC_EK + ".pdf";
     var t = (document.title || "dijital-ogretmen").split("|")[0].trim();
     var tr = { "ç": "c", "ğ": "g", "ı": "i", "ö": "o", "ş": "s", "ü": "u", "Ç": "C", "Ğ": "G", "İ": "I", "Ö": "O", "Ş": "S", "Ü": "U" };
     t = t.replace(/[çğıöşüÇĞİÖŞÜ]/g, function (c) { return tr[c]; })
@@ -556,7 +560,7 @@
   }
   function hazirIndir(adres) {
     var a = document.createElement("a");
-    a.href = adres; a.download = adres.split("/").pop(); a.rel = "noopener"; a.style.display = "none";
+    a.href = adres; a.download = (window.doIndirAdi && window.doIndirAdi(adres)) || adres.split("/").pop(); a.rel = "noopener"; a.style.display = "none";
     document.body.appendChild(a); a.click(); a.remove();
   }
 
