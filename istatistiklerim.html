@@ -160,8 +160,11 @@
 window.doSesAnahtari=function(f,kitapciklar){
   /* noktasız ı dosya adlarında "ii" yazılır: "ii-sesi-fasikul" → "ı" */
   var r=window.doSesAnahtari0(f,kitapciklar);
-  if(r&&r.k) r.k=r.k.split("-").map(function(c){return c==="ii"?"ı":c;}).join("-");
-  if(r&&r.harfler) r.harfler=r.harfler.map(function(c){return c==="ii"?"ı":c;});
+  /* ü dosya adlarında tek başına "u" (u-sesi-fasikul, 1-sinif-u-harfi-el-isi) ya da kitapçıkta "uu" yazılır; U sesi k-u ile birlikte verildi */
+  if(r&&r.k) r.k=r.k.split("-").map(function(c){return c==="ii"?"ı":(c==="uu"?"ü":c);}).join("-");
+  if(r&&r.k==="u") r.k="ü";
+  if(r&&r.harfler) r.harfler=r.harfler.map(function(c){return c==="ii"?"ı":(c==="uu"?"ü":c);});
+  if(r&&r.harfler&&r.k==="ü") r.harfler=["ü"];
   return r;
 };
 window.doSesAnahtari0=function(f,kitapciklar){
@@ -207,6 +210,7 @@ window.doSesAnahtari0=function(f,kitapciklar){
     ["okuma-kitapcigi-7-a-n-e-t-i-l-o-k-u-r","Okuma Kitapçığım 7 · a n e t i l o k u r"],
     ["okuma-kitapcigi-8-a-n-e-t-i-l-o-k-u-r-ii","Okuma Kitapçığım 8 · a n e t i l o k u r ı"],
     ["okuma-kitapcigi-9-a-n-e-t-i-l-o-k-u-r-ii-m","Okuma Kitapçığım 9 · a n e t i l o k u r ı m"],
+    ["okuma-kitapcigi-10-a-n-e-t-i-l-o-k-u-r-ii-m-uu","Okuma Kitapçığım 10 · a n e t i l o k u r ı m ü"],
     ["kasim-ara-tatili-odevi","Kasım Ara Tatili Ödevim"],
     ["elif-artik-okuyor-1-ses-grubu","Elif Artık Okuyor · 1. Ses Grubu","hikaye"],
     ["elif-artik-okuyor-2-ses-grubu","Elif Artık Okuyor 2 · 2. Ses Grubu","hikaye"],
