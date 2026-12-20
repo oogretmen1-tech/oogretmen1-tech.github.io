@@ -44,6 +44,7 @@
     { bas: "12-12", bit: "12-18", tur: "hafta", url: "yerli-mali-haftasi-etkinlikleri.html", ad: "Tutum, Yatırım ve Türk Malları Haftası", alt: "Yerli malı yurdun malı, herkes onu kullanmalı." },
     { bas: "12-24", bit: "12-31", tur: "hafta", url: "yeni-yil-haftasi-etkinlikleri.html", ad: "Yeni Yıl Haftası", alt: "Yeni yıl panoları ve kes yapıştır etkinlikleri hazır." },
     { bas: "01-01", bit: "01-01", tur: "gun", url: "yeni-yil-haftasi-etkinlikleri.html", ad: "Mutlu yıllar!", alt: "Yeni yılda sağlık, mutluluk ve bol kitaplı günler dileriz." },
+    { bas: "01-11", bit: "01-17", tur: "hafta", url: "enerji-tasarrufu-haftasi-etkinlikleri.html", ad: "Enerji Tasarrufu Haftası", alt: "Kullanmıyorsan kapat! Küçük bir düğme, büyük bir tasarruf." },
     { bas: "03-08", bit: "03-14", tur: "hafta", ad: "Bilim ve Teknoloji Haftası", alt: "Merak et, sor, dene, bul." },
     { bas: "03-12", bit: "03-12", tur: "anma", url: "12-mart-istiklal-marsi-etkinlikleri.html", ad: "İstiklal Marşı'nın Kabulü ve Mehmet Akif Ersoy'u Anma Günü", alt: "Korkma, sönmez bu şafaklarda yüzen al sancak." },
     { bas: "03-18", bit: "03-18", tur: "anma", url: "18-mart-canakkale-zaferi-etkinlikleri.html", ad: "18 Mart Çanakkale Zaferi ve Şehitleri Anma Günü", alt: "Çanakkale geçilmez! Şehitlerimizi rahmet ve minnetle anıyoruz." },
