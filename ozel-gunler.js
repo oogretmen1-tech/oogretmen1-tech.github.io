@@ -42,6 +42,7 @@
     { bas: "11-24", bit: "11-24", tur: "gun", url: "24-kasim-ogretmenler-gunu-etkinlikleri.html", ad: "Öğretmenler Günü kutlu olsun!", alt: "Başöğretmenimiz Atatürk'ün izinde, emeği geçen bütün öğretmenlerimize teşekkürler." },
     { bas: "12-03", bit: "12-03", tur: "gun", url: "3-aralik-dunya-engelliler-gunu-etkinlikleri.html", ad: "Dünya Engelliler Günü", alt: "Farklılıklarımız bizi zenginleştirir. Engelleri birlikte kaldırırız." },
     { bas: "12-12", bit: "12-18", tur: "hafta", url: "yerli-mali-haftasi-etkinlikleri.html", ad: "Tutum, Yatırım ve Türk Malları Haftası", alt: "Yerli malı yurdun malı, herkes onu kullanmalı." },
+    { bas: "12-20", bit: "12-27", tur: "anma", url: "mehmet-akif-ersoy-anma-haftasi-etkinlikleri.html", ad: "Mehmet Âkif Ersoy'u Anma Haftası", alt: "İstiklal şairimizi doğumunun ve vefatının yıl dönümünde rahmetle anıyoruz." },
     { bas: "12-24", bit: "12-31", tur: "hafta", url: "yeni-yil-haftasi-etkinlikleri.html", ad: "Yeni Yıl Haftası", alt: "Yeni yıl panoları ve kes yapıştır etkinlikleri hazır." },
     { bas: "01-01", bit: "01-01", tur: "gun", url: "yeni-yil-haftasi-etkinlikleri.html", ad: "Mutlu yıllar!", alt: "Yeni yılda sağlık, mutluluk ve bol kitaplı günler dileriz." },
     { bas: "01-11", bit: "01-17", tur: "hafta", url: "enerji-tasarrufu-haftasi-etkinlikleri.html", ad: "Enerji Tasarrufu Haftası", alt: "Kullanmıyorsan kapat! Küçük bir düğme, büyük bir tasarruf." },
