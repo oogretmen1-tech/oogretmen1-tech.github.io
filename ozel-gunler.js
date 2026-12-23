@@ -51,6 +51,7 @@
     { bas: "03-08", bit: "03-14", tur: "hafta", ad: "Bilim ve Teknoloji Haftası", alt: "Merak et, sor, dene, bul." },
     { bas: "03-12", bit: "03-12", tur: "anma", url: "12-mart-istiklal-marsi-etkinlikleri.html", ad: "İstiklal Marşı'nın Kabulü ve Mehmet Akif Ersoy'u Anma Günü", alt: "Korkma, sönmez bu şafaklarda yüzen al sancak." },
     { bas: "03-18", bit: "03-18", tur: "anma", url: "18-mart-canakkale-zaferi-etkinlikleri.html", ad: "18 Mart Çanakkale Zaferi ve Şehitleri Anma Günü", alt: "Çanakkale geçilmez! Şehitlerimizi rahmet ve minnetle anıyoruz." },
+    { bas: "03-22", bit: "03-22", tur: "gun", url: "dunya-su-gunu-etkinlikleri.html", ad: "Dünya Su Günü", alt: "Her damla değerlidir. Musluğu kapat, suyu koru." },
     { bas: "03-21", bit: "03-26", tur: "hafta", ad: "Orman Haftası", alt: "Bir fidan dik, geleceğe gölge olsun." },
     { bas: "04-22", bit: "04-22", tur: "bayram", url: "23-nisan-etkinlikleri.html", ad: "23 Nisan yarın!", alt: "Çocuk Bayramı'na bir gün kaldı." },
     { bas: "04-23", bit: "04-23", tur: "bayram", url: "23-nisan-etkinlikleri.html", ad: "23 Nisan Ulusal Egemenlik ve Çocuk Bayramı kutlu olsun!", alt: "Atatürk'ün bütün dünya çocuklarına armağanı. Bugün bayram, bugün sizin gününüz!" },
