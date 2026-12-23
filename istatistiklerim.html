@@ -402,6 +402,8 @@ window.doSesAnahtari0=function(f,kitapciklar){
       var kutu=document.createElement("div");kutu.className="suz";blok.appendChild(kutu);
       dizin.slice().sort(function(a,b){return String(a[0]).localeCompare(String(b[0]),"tr");}).forEach(function(x){
         var f=kok(x[2]); if(!f) return;
+        /* haftalık değerlendirmeler: her sınıf ve hafta kendi dosyasına göre süzülür */
+        var hd=String(x[2]).match(/#sinif-(\d)-hafta-(\d+)/); if(hd){ kutu.appendChild(dugme(hd[1]+"-sinif-"+hd[2]+"-hafta-degerlendirme",temiz(x[0]))); return; }
         kutu.appendChild(dugme(f,temiz(String(x[0]).split("|")[0].split(" – ")[0])));
       });
       liste.appendChild(blok);
