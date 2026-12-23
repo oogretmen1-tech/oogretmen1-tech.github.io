@@ -47,6 +47,7 @@
     { bas: "01-01", bit: "01-01", tur: "gun", url: "yeni-yil-haftasi-etkinlikleri.html", ad: "Mutlu yıllar!", alt: "Yeni yılda sağlık, mutluluk ve bol kitaplı günler dileriz." },
     { bas: "01-07", bit: "01-14", tur: "hafta", url: "beyaz-baston-gorme-engelliler-haftasi-etkinlikleri.html", ad: "Beyaz Baston Görme Engelliler Haftası", alt: "Engelleri birlikte kaldıralım. Yardım etmeden önce soralım." },
     { bas: "01-11", bit: "01-17", tur: "hafta", url: "enerji-tasarrufu-haftasi-etkinlikleri.html", ad: "Enerji Tasarrufu Haftası", alt: "Kullanmıyorsan kapat! Küçük bir düğme, büyük bir tasarruf." },
+    { bas: "03-01", bit: "03-07", tur: "hafta", url: "yesilay-haftasi-etkinlikleri.html", ad: "Yeşilay Haftası", alt: "Bağımsızım, özgürüm! Sağlığıma söz veriyorum." },
     { bas: "03-08", bit: "03-14", tur: "hafta", ad: "Bilim ve Teknoloji Haftası", alt: "Merak et, sor, dene, bul." },
     { bas: "03-12", bit: "03-12", tur: "anma", url: "12-mart-istiklal-marsi-etkinlikleri.html", ad: "İstiklal Marşı'nın Kabulü ve Mehmet Akif Ersoy'u Anma Günü", alt: "Korkma, sönmez bu şafaklarda yüzen al sancak." },
     { bas: "03-18", bit: "03-18", tur: "anma", url: "18-mart-canakkale-zaferi-etkinlikleri.html", ad: "18 Mart Çanakkale Zaferi ve Şehitleri Anma Günü", alt: "Çanakkale geçilmez! Şehitlerimizi rahmet ve minnetle anıyoruz." },
