@@ -545,13 +545,14 @@ window.doIndirAdi=window.doIndirAdi||function(u){var b=String(u||'').split('/').
     var adaylar = adlar.map(function (k) { return adres.replace(/\/([^\/]*)$/, "/dosyalar/" + k + "/$1"); });
     /* 30 Kasım 2026'dan sonraki dosyalar "dosyalar2" deposunda: önce orada ara */
     adaylar = adlar.map(function (k) { return adres.replace(/\/([^\/]*)$/, "/dosyalar2/" + k + "/$1"); }).concat(adaylar);
+    /* 24 Aralık 2026'dan sonraki dosyalar "dosyalar3" deposunda */
+    adaylar = adlar.map(function (k) { return adres.replace(/\/([^\/]*)$/, "/dosyalar3/" + k + "/$1"); }).concat(adaylar);
     adaylar.push(adres);
-    var i = 0;
-    function sira() {
-      if (i >= adaylar.length) return Promise.resolve(null);
-      return hazirDosyaDene(adaylar[i++]).then(function (v) { return v || sira(); });
-    }
-    return sira();
+    /* Hepsine aynı anda bak, listedeki sıraya göre ilk bulunanı al */
+    return Promise.all(adaylar.map(hazirDosyaDene)).then(function (bulunan) {
+      for (var i = 0; i < bulunan.length; i++) if (bulunan[i]) return bulunan[i];
+      return null;
+    });
   }
   function hazirDosyaDene(adres) {
     return fetch(adres, { method: "HEAD" }).then(function (c) {
