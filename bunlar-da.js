@@ -3,7 +3,7 @@
 (function(){
 var KARTLAR=[
  {et:'1. Sınıf · Yeni',ad:'Z Sesi Fasikülü',adres:'/z-sesi-fasikul.html',gorsel:'https://dijitalogretmen.org/dosyalar2/gorseller/sayfalar/z-sesi-fasikul/s-01.jpg'},
- {et:'1. Sınıf · Yeni · 14',ad:'Okuma Kitapçığı',adres:'/okuma-kitapcigi-14-a-n-e-t-i-l-o-k-u-r-ii-m-uu-s-oo-y-d.html',gorsel:'/onizleme-okuma-kitapcigi-14-a-n-e-t-i-l-o-k-u-r-ii-m-uu-s-oo-y-d.jpg'},
+ {et:'1. Sınıf · Yeni · 15',ad:'Okuma Kitapçığı',adres:'/okuma-kitapcigi-15-a-n-e-t-i-l-o-k-u-r-ii-m-uu-s-oo-y-d-z.html',gorsel:'/onizleme-okuma-kitapcigi-15-a-n-e-t-i-l-o-k-u-r-ii-m-uu-s-oo-y-d-z.jpg'},
  {et:'1-4. Sınıf',ad:'Haftalık Ölçme',adres:'/ogrendiklerimizi-degerlendirelim.html',gorsel:'https://dijitalogretmen.org/dosyalar2/gorseller/sayfalar/ogrendiklerimizi-degerlendirelim/1-sinif-12-hafta-degerlendirme-kapak.jpg'},
  {et:'Aralık',ad:'ÇEDES Panosu',adres:'/cedes-aralik-pano.html',gorsel:'/cedes-pano/aralik-duyarlilik-bitmis.jpg'}
 ];
