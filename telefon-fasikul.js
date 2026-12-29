@@ -63,7 +63,7 @@
     "#tf-ust,#tf-alt{display:none}" +
     "@media(max-width:700px){" +
     "#page-fasikul .cat-hero{padding:8px 12px;margin-bottom:10px;gap:10px;border-radius:14px}" +
-    "#page-fasikul .cat-hero h2{font-size:1.02rem;white-space:nowrap}#page-fasikul .cat-hero p{display:none}" +
+    "#page-fasikul .cat-hero>div{min-width:0;flex:1}#page-fasikul .cat-hero h2{font-size:1.02rem;line-height:1.2;overflow-wrap:break-word}#page-fasikul .cat-hero p{display:none}" +
     "#page-fasikul .cat-hero-icon{padding:4px;width:36px;height:36px;border-radius:9px}#page-fasikul .cat-hero-icon svg{width:24px;height:24px}" +
     "#page-fasikul .back-btn{display:none}" + /* üst çubukta geri ve ana sayfa düğmesi zaten var */
     "#page-fasikul>.alt-baslik,#page-fasikul>.cards{display:none!important}" +
@@ -76,8 +76,8 @@
     "#page-fasikul .card.tf-sec .card-body p{order:9;margin-top:4px}" +
     "#page-fasikul .card.tf-sec .card-body .card-indir{margin:0}" +
     "#tf-ust{display:block}" +
-    ".tf-sekme{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}" +
-    ".tf-sekme button{font:600 .76rem/1.2 Poppins,sans-serif;min-height:42px;padding:4px;border-radius:12px;border:2px solid #C9D5E6;background:#fff;color:#16345C}" +
+    ".tf-sekme{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}" +
+    ".tf-sekme button{font:600 .76rem/1.2 Poppins,sans-serif;min-height:42px;padding:4px 3px;letter-spacing:-.01em;border-radius:12px;border:2px solid #C9D5E6;background:#fff;color:#16345C}" +
     ".tf-sekme button.on{background:#16345C;border-color:#16345C;color:#fff}" +
     ".tf-harfler{background:#fff;border-radius:16px;padding:10px;margin-bottom:12px;display:grid;gap:7px;box-shadow:0 3px 12px rgba(15,40,90,.13)}" +
     ".tf-satir{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}" +
