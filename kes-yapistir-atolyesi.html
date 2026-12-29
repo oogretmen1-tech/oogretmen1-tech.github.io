@@ -56,7 +56,7 @@ footer b{color:#334155}
   .act{border:0;box-shadow:none;padding:0;margin:0}
   .pages{display:block}
   .pg{box-shadow:none;border-radius:0;outline:0;page-break-after:always;break-after:page}
-  .pg svg{width:210mm;height:297mm;transform:scale(.96);transform-origin:50% 50%}
+  .pg svg{width:210mm;height:297mm}
   body.sp .pg:not(.pr){display:none!important}
   body.sp .act:not(.pr){display:none!important}
 }
@@ -1731,7 +1731,7 @@ function makePdf(jpgs) {
   jpgs.forEach((j, i) => {
     const p = 3 + i * 3;
     obj(p, () => put('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + W + ' ' + H + '] /Resources << /XObject << /Im' + i + ' ' + (p + 2) + ' 0 R >> >> /Contents ' + (p + 1) + ' 0 R >>'));
-    const cs = 'q ' + (W * .96).toFixed(2) + ' 0 0 ' + (H * .96).toFixed(2) + ' ' + (W * .02).toFixed(2) + ' ' + (H * .02).toFixed(2) + ' cm /Im' + i + ' Do Q';
+    const cs = 'q ' + W + ' 0 0 ' + H + ' 0 0 cm /Im' + i + ' Do Q';
     obj(p + 1, () => put('<< /Length ' + cs.length + ' >>\nstream\n' + cs + '\nendstream'));
     obj(p + 2, () => { put('<< /Type /XObject /Subtype /Image /Width ' + PW + ' /Height ' + PH + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + j.length + ' >>\nstream\n'); put(j); put('\nendstream'); });
   });
@@ -1768,7 +1768,7 @@ function makeZip(files) {
   return new Blob([...parts, ...cen, new Uint8Array(e.buffer)], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
 }
 function makeDocx(jpgs) {
-  const cx = 7205760, cy = 10177920; // 200 x 283 mm (kenar payı)
+  const cx = 7506000, cy = 10602000; // 208,5 x 294,5 mm
   const X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
   const paras = jpgs.map((_, i) => {
     const n = i + 1;
@@ -1778,7 +1778,7 @@ function makeDocx(jpgs) {
       '<pic:blipFill><a:blip r:embed="rImg' + n + '"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cx + '" cy="' + cy + '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>';
   }).join('');
   const doc = X + '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>' +
-    paras + '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="395" w:right="270" w:bottom="280" w:left="276" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr></w:body></w:document>';
+    paras + '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="0" w:right="0" w:bottom="0" w:left="0" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr></w:body></w:document>';
   const rels = X + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
     jpgs.map((_, i) => '<Relationship Id="rImg' + (i + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/sayfa' + (i + 1) + '.jpeg"/>').join('') + '</Relationships>';
   const files = [
