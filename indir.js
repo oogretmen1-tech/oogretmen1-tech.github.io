@@ -31,6 +31,14 @@ window.doIndirAdi=window.doIndirAdi||function(u){var b=String(u||'').split('/').
     var t = document.createElement("script"); t.id = "do-tarayici-js"; t.src = kok + "tarayici.js";
     (document.head || document.documentElement).appendChild(t);
   })();
+  /* Yazdırırken kenar payı: yazıcının basamadığı 4-5 mm'ye yazı ve çerçeve gelmesin (yazdir-pay.js) */
+  (function () {
+    if (window.__doPay || document.getElementById("do-pay-js")) return;
+    var s = document.querySelector('script[src*="indir.js"]');
+    var kok = s ? s.src.replace(/indir\.js.*$/, "") : "";
+    var t = document.createElement("script"); t.id = "do-pay-js"; t.src = kok + "yazdir-pay.js";
+    (document.head || document.documentElement).appendChild(t);
+  })();
   function uygulamaIciEngel() { return !!(window.DO_TARAYICI && window.DO_TARAYICI.engel()); }
 
   /* Standart yazı tipi: Poppins (klasik "a"). Bütün materyallerde aynı görünüm. */

@@ -51,7 +51,7 @@
     @page{margin:0}
     @page a4p{size:A4 portrait;margin:0}@page a4l{size:A4 landscape;margin:0}@page a3p{size:A3 portrait;margin:0}@page a3l{size:A3 landscape;margin:0}
     @media print{body{background:#fff}body.bas .w,body.bas #cubuk,body.bas #do-gezinme,body.bas .do-gezinme{display:none!important}body.bas #baski{display:block}
-    #baski .s{break-after:page;margin:0;padding:0}#baski .s:last-child{break-after:auto}#baski img{display:block;width:100%;height:100%;object-fit:contain}
+    #baski .s{break-after:page;margin:0;padding:0}#baski .s:last-child{break-after:auto}#baski img{display:block;width:100%;height:100%;object-fit:contain;transform:scale(.945)}
     #baski .A4P{page:a4p;width:210mm;height:296mm}#baski .A4L{page:a4l;width:297mm;height:209mm}#baski .A3P{page:a3p;width:297mm;height:419mm}#baski .A3L{page:a3l;width:420mm;height:296mm}}
     </style><link rel="stylesheet" href="okul-yazisi.css">
 </head><body>
@@ -82,7 +82,7 @@
      obj(1,()=>put('<< /Type /Catalog /Pages 2 0 R >>'));obj(2,()=>put('<< /Type /Pages /Count '+N+' /Kids ['+kids+'] >>'));
      sayfalar.forEach((s,i)=>{const p=3+i*3,[pw,ph]=PX[s.k],W=(pw/150*72).toFixed(2),H=(ph/150*72).toFixed(2);
       obj(p,()=>put('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+W+' '+H+'] /Resources << /XObject << /Im'+i+' '+(p+2)+' 0 R >> >> /Contents '+(p+1)+' 0 R >>'));
-      const cs='q '+W+' 0 0 '+H+' 0 0 cm /Im'+i+' Do Q';obj(p+1,()=>put('<< /Length '+cs.length+' >>\nstream\n'+cs+'\nendstream'));
+      const cs='q '+(W*.945).toFixed(2)+' 0 0 '+(H*.945).toFixed(2)+' '+(W*.0275).toFixed(2)+' '+(H*.0275).toFixed(2)+' cm /Im'+i+' Do Q';obj(p+1,()=>put('<< /Length '+cs.length+' >>\nstream\n'+cs+'\nendstream'));
       obj(p+2,()=>{put('<< /Type /XObject /Subtype /Image /Width '+pw+' /Height '+ph+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+s.j.length+' >>\nstream\n');put(s.j);put('\nendstream')});});
      const T=3+N*3,x0=len;let x='xref\n0 '+T+'\n0000000000 65535 f \n';for(let i=1;i<T;i++)x+=String(off[i]).padStart(10,'0')+' 00000 n \n';
      put(x+'trailer\n<< /Size '+T+' /Root 1 0 R >>\nstartxref\n'+x0+'\n%%EOF');return new Blob(parts,{type:'application/pdf'});}
@@ -94,8 +94,8 @@
      cen.push(new Uint8Array(c.buffer),name);off+=30+name.length+d.length}const cs=cen.reduce((s,b)=>s+b.length,0);const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
      return new Blob([...parts,...cen,new Uint8Array(e.buffer)],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});}
     function docx(sayfalar){const X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
-     const sect=k=>{const[pw,ph]=PX[k];const w=Math.round(pw/150*1440),h=Math.round(ph/150*1440);return '<w:sectPr><w:pgSz w:w="'+w+'" w:h="'+h+'"'+(pw>ph?' w:orient="landscape"':'')+'/><w:pgMar w:top="0" w:right="0" w:bottom="0" w:left="0" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr>'};
-     const body=sayfalar.map((s,i)=>{const n=i+1,[pw,ph]=PX[s.k],cx=Math.round(pw/150*914400)-20000,cy=Math.round(ph/150*914400)-20000,son=i===sayfalar.length-1;
+     const sect=k=>{const[pw,ph]=PX[k];const w=Math.round(pw/150*1440),h=Math.round(ph/150*1440);return '<w:sectPr><w:pgSz w:w="'+w+'" w:h="'+h+'"'+(pw>ph?' w:orient="landscape"':'')+'/><w:pgMar w:top="'+Math.round(h*.0275)+'" w:right="'+Math.round(w*.0275)+'" w:bottom="'+Math.round(h*.02)+'" w:left="'+Math.round(w*.0275)+'" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr>'};
+     const body=sayfalar.map((s,i)=>{const n=i+1,[pw,ph]=PX[s.k],cx=Math.round(pw/150*914400*.945)-20000,cy=Math.round(ph/150*914400*.945)-20000,son=i===sayfalar.length-1;
       return '<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/><w:jc w:val="center"/>'+(son?'':sect(s.k))+'</w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="'+cx+'" cy="'+cy+'"/><wp:docPr id="'+n+'" name="Sayfa '+n+'"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="'+n+'" name="s'+n+'.jpeg"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rI'+n+'"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="'+cx+'" cy="'+cy+'"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>'}).join('');
      const doc=X+'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>'+body+sect(sayfalar[sayfalar.length-1].k)+'</w:body></w:document>';
      const rels=X+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sayfalar.map((_,i)=>'<Relationship Id="rI'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/s'+(i+1)+'.jpeg"/>').join('')+'</Relationships>';
