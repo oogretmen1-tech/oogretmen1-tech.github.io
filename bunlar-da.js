@@ -29,6 +29,8 @@ var css='.bdi{background:#fff;border:2px solid var(--altin,#C08A2E);border-radiu
 '.bdi-hikaye .bdi-izgara{grid-template-columns:repeat(3,1fr);gap:10px}'+
 'body.kitapModu .bdi-hikaye{margin-bottom:140px}'+
 '@media(min-width:720px){.bdi-hikaye .bdi-izgara{gap:14px}.bdi-hikaye .on{aspect-ratio:4/3!important}}'+
+'.ustBar{transition:transform .25s ease}.ustBar.bdi-gizli{transform:translateY(-250%)}'+
+'#bdiGit{background:#fff}body:not(.kitapModu) #bdiGit{display:none}@media(max-width:600px){body.kitapModu .ustBar{gap:7px!important}body.kitapModu .ustBar .modBtn{padding:7px 10px;font-size:12px}}'+
 '@media print{.bdi-hikaye{display:none!important}}'+
 '.bdi-kart .gv{padding:6px 6px 8px;text-align:center}'+
 '.bdi-kart .et{display:block;font-size:9.5px;font-weight:700;color:var(--altin,#C08A2E);text-transform:uppercase}'+
@@ -45,4 +47,20 @@ yer.className=hikaye?'bdi bdi-hikaye ekran':'bdi'; yer.innerHTML=h;
 /* Kitap modunda ekranın ortasındaki sayfa çevirme oku kartların üstüne binmesin */
 var ok=document.querySelector('.cevirBar');
 if(hikaye&&ok&&window.IntersectionObserver) new IntersectionObserver(function(e){ ok.style.visibility=e[e.length-1].isIntersecting?'hidden':''; },{rootMargin:'-44% 0px -44% 0px'}).observe(yer);
+/* Kitap ekranı doldurduğu için kartlar aşağıda kalıyor; üst şeritteki düğme doğrudan kartlara indirir */
+var ust=document.querySelector('.ustBar');
+if(hikaye&&ust){
+ var git=document.createElement('button'); git.type='button'; git.className='modBtn'; git.id='bdiGit'; git.textContent='Diğer Materyaller';
+ git.addEventListener('click',function(){ yer.scrollIntoView({behavior:'smooth',block:'center'}); });
+ ust.appendChild(git);
+ /* Aşağı inilince şerit yukarı çekilsin, resmin üstünde asılı kalmasın; en üste dönünce yeniden görünsün */
+ var son=0;
+ window.addEventListener('scroll',function(){
+  var y=window.pageYOffset, kitap=document.body.classList.contains('kitapModu');
+  if(y<=40) ust.classList.remove('bdi-gizli');
+  else if(kitap||y>son+4) ust.classList.add('bdi-gizli');
+  else if(y<son-4) ust.classList.remove('bdi-gizli');
+  son=y;
+ },{passive:true});
+}
 })();
