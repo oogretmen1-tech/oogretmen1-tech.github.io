@@ -1,20 +1,25 @@
-/* "Bunlar da İşinize Yarar" bölümü — belirli gün sayfalarının ve "Elif Artık Okuyor" kitaplarının altında.
+/* "Bunlar da İşinize Yarar" bölümü — belirli gün, ÇEDES ve "Elif Artık Okuyor" sayfalarının altında.
    Yeni fasikül ya da kitapçık çıkınca FASIKUL ve KITAPCIK satırlarını, ay değişince ÇEDES ve Dilimizin Zenginlikleri kartlarını güncelle. */
 (function(){
 var FASIKUL={et:'1. Sınıf · Yeni',ad:'Ç Sesi Fasikülü',adres:'/cc-sesi-fasikul.html',gorsel:'/sayfalar/cc-sesi-fasikul/s-01.jpg'};
 var KITAPCIK={et:'1. Sınıf · Yeni',ad:'Okuma Kitapçığı 16',adres:'/okuma-kitapcigi-16-a-n-e-t-i-l-o-k-u-r-ii-m-uu-s-oo-y-d-z-cc.html',gorsel:'https://dijitalogretmen.org/dosyalar3/gorseller/sayfalar/okuma-kitapcigi-16-a-n-e-t-i-l-o-k-u-r-ii-m-uu-s-oo-y-d-z-cc/s-01.jpg'};
 var hikaye=/elif-artik-okuyor/.test(location.pathname);
-var KARTLAR=hikaye?[
+var cedes=/\/cedes-/.test(location.pathname);
+var ELIF={et:'Hikâye Kitabı · Yeni',ad:'Elif Artık Okuyor 3',adres:'/elif-artik-okuyor-3-ses-grubu.html',gorsel:'/onizleme-elif-artik-okuyor-3.jpg'};
+var OLCME={et:'1-4. Sınıf',ad:'Haftalık Ölçme',adres:'/ogrendiklerimizi-degerlendirelim.html',gorsel:'https://dijitalogretmen.org/dosyalar2/gorseller/sayfalar/ogrendiklerimizi-degerlendirelim/1-sinif-12-hafta-degerlendirme-kapak.jpg'};
+var GUNLER={et:'Pano ve Etkinlik',ad:'Belirli Gün ve Haftalar',adres:'/belirli-gun-ve-haftalar-etkinlikleri.html',gorsel:'/onizleme-pano-23nisan-bitmis-pano.jpg'};
+var DILIMIZ={et:'Aralık · 1-4. Sınıf',ad:'Dilimizin Zenginlikleri',adres:'/dilimizin-zenginlikleri-aralik.html',gorsel:'https://dijitalogretmen.org/dosyalar2/dilimizin-zenginlikleri/aralik/1-sinif/s-01-k.jpg'};
+var KARTLAR=cedes?[ELIF,DILIMIZ,GUNLER,OLCME,FASIKUL,KITAPCIK]:hikaye?[
  FASIKUL,
  KITAPCIK,
  {et:'İnteraktif Ders',ad:'Hayat Bilgisi',adres:'/1-sinif-hayat-bilgisi.html',gorsel:'https://dijitalogretmen.org/dosyalar/gorseller/sayfalar/1-sinif-hayat-bilgisi/019e94205114.webp',doldur:1},
- {et:'Pano ve Etkinlik',ad:'Belirli Gün ve Haftalar',adres:'/belirli-gun-ve-haftalar-etkinlikleri.html',gorsel:'/onizleme-pano-23nisan-bitmis-pano.jpg'},
+ GUNLER,
  {et:'Aralık',ad:'ÇEDES Değerler Eğitimi',adres:'/cedes-aralik.html',gorsel:'/cedes-pano/aralik-duyarlilik-bitmis.jpg'},
- {et:'Aralık · 1-4. Sınıf',ad:'Dilimizin Zenginlikleri',adres:'/dilimizin-zenginlikleri-aralik.html',gorsel:'https://dijitalogretmen.org/dosyalar2/dilimizin-zenginlikleri/aralik/1-sinif/s-01-k.jpg'}
+ DILIMIZ
 ]:[
  FASIKUL,
  KITAPCIK,
- {et:'1-4. Sınıf',ad:'Haftalık Ölçme',adres:'/ogrendiklerimizi-degerlendirelim.html',gorsel:'https://dijitalogretmen.org/dosyalar2/gorseller/sayfalar/ogrendiklerimizi-degerlendirelim/1-sinif-12-hafta-degerlendirme-kapak.jpg'},
+ OLCME,
  {et:'Aralık',ad:'ÇEDES Panosu',adres:'/cedes-aralik-pano.html',gorsel:'/cedes-pano/aralik-duyarlilik-bitmis.jpg'}
 ];
 var yer=document.getElementById('bunlar-da'); if(!yer) return;
@@ -31,7 +36,7 @@ var css='.bdi{background:#fff;border:2px solid var(--altin,#C08A2E);border-radiu
 '@media(min-width:720px){.bdi-hikaye .bdi-izgara{gap:14px}.bdi-hikaye .on{aspect-ratio:4/3!important}}'+
 '.ustBar{transition:transform .25s ease}.ustBar.bdi-gizli{transform:translateY(-250%)}'+
 '#bdiGit{background:#fff}body:not(.kitapModu) #bdiGit{display:none}@media(max-width:600px){body.kitapModu .ustBar{gap:7px!important}body.kitapModu .ustBar .modBtn{padding:7px 10px;font-size:12px}}'+
-'@media print{.bdi-hikaye{display:none!important}}'+
+'@media print{.bdi{display:none!important}}'+
 '.bdi-kart .gv{padding:6px 6px 8px;text-align:center}'+
 '.bdi-kart .et{display:block;font-size:9.5px;font-weight:700;color:var(--altin,#C08A2E);text-transform:uppercase}'+
 '.bdi-kart b{display:block;font-size:12px;line-height:1.25;color:var(--lac2,#16345C)}'+
@@ -43,7 +48,7 @@ KARTLAR.forEach(function(k){
  h+='<a class="bdi-kart" href="'+k.adres+'"><div class="on"><img src="'+k.gorsel+'" alt="'+k.ad+' ön izleme"'+(k.doldur?' class="dolu"':'')+' loading="lazy"></div><div class="gv"><span class="et">'+k.et+'</span><b>'+k.ad+'</b></div></a>';
 });
 h+='</div><a class="bdi-ana" href="/">Bütün materyaller için ana sayfaya git</a>';
-yer.className=hikaye?'bdi bdi-hikaye ekran':'bdi'; yer.innerHTML=h;
+yer.className=(hikaye||cedes)?'bdi bdi-hikaye ekran':'bdi'; yer.innerHTML=h;
 /* Kitap modunda ekranın ortasındaki sayfa çevirme oku kartların üstüne binmesin */
 var ok=document.querySelector('.cevirBar');
 if(hikaye&&ok&&window.IntersectionObserver) new IntersectionObserver(function(e){ ok.style.visibility=e[e.length-1].isIntersecting?'hidden':''; },{rootMargin:'-44% 0px -44% 0px'}).observe(yer);
