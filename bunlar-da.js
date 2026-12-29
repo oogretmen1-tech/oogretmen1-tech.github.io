@@ -1,9 +1,19 @@
-/* "Bunlar da İşinize Yarar" bölümü — belirli gün sayfalarının altında.
-   Kartları değiştirmek için yalnızca aşağıdaki KARTLAR listesini güncellemek yeterli. */
+/* "Bunlar da İşinize Yarar" bölümü — belirli gün sayfalarının ve "Elif Artık Okuyor" kitaplarının altında.
+   Yeni fasikül ya da kitapçık çıkınca FASIKUL ve KITAPCIK satırlarını, ay değişince ÇEDES ve Dilimizin Zenginlikleri kartlarını güncelle. */
 (function(){
-var KARTLAR=[
- {et:'1. Sınıf · Yeni',ad:'Z Sesi Fasikülü',adres:'/z-sesi-fasikul.html',gorsel:'https://dijitalogretmen.org/dosyalar2/gorseller/sayfalar/z-sesi-fasikul/s-01.jpg'},
- {et:'1. Sınıf · Yeni · 15',ad:'Okuma Kitapçığı',adres:'/okuma-kitapcigi-15-a-n-e-t-i-l-o-k-u-r-ii-m-uu-s-oo-y-d-z.html',gorsel:'/onizleme-okuma-kitapcigi-15-a-n-e-t-i-l-o-k-u-r-ii-m-uu-s-oo-y-d-z.jpg'},
+var FASIKUL={et:'1. Sınıf · Yeni',ad:'Ç Sesi Fasikülü',adres:'/cc-sesi-fasikul.html',gorsel:'/sayfalar/cc-sesi-fasikul/s-01.jpg'};
+var KITAPCIK={et:'1. Sınıf · Yeni',ad:'Okuma Kitapçığı 15',adres:'/okuma-kitapcigi-15-a-n-e-t-i-l-o-k-u-r-ii-m-uu-s-oo-y-d-z.html',gorsel:'https://dijitalogretmen.org/dosyalar3/gorseller/sayfalar/okuma-kitapcigi-15-a-n-e-t-i-l-o-k-u-r-ii-m-uu-s-oo-y-d-z/s-01.jpg'};
+var hikaye=/elif-artik-okuyor/.test(location.pathname);
+var KARTLAR=hikaye?[
+ FASIKUL,
+ KITAPCIK,
+ {et:'İnteraktif Ders',ad:'Hayat Bilgisi',adres:'/1-sinif-hayat-bilgisi.html',gorsel:'https://dijitalogretmen.org/dosyalar/gorseller/sayfalar/1-sinif-hayat-bilgisi/019e94205114.webp',doldur:1},
+ {et:'Pano ve Etkinlik',ad:'Belirli Gün ve Haftalar',adres:'/belirli-gun-ve-haftalar-etkinlikleri.html',gorsel:'/onizleme-pano-23nisan-bitmis-pano.jpg'},
+ {et:'Aralık',ad:'ÇEDES Değerler Eğitimi',adres:'/cedes-aralik.html',gorsel:'/cedes-pano/aralik-duyarlilik-bitmis.jpg'},
+ {et:'Aralık · 1-4. Sınıf',ad:'Dilimizin Zenginlikleri',adres:'/dilimizin-zenginlikleri-aralik.html',gorsel:'https://dijitalogretmen.org/dosyalar2/dilimizin-zenginlikleri/aralik/1-sinif/s-01-k.jpg'}
+]:[
+ FASIKUL,
+ KITAPCIK,
  {et:'1-4. Sınıf',ad:'Haftalık Ölçme',adres:'/ogrendiklerimizi-degerlendirelim.html',gorsel:'https://dijitalogretmen.org/dosyalar2/gorseller/sayfalar/ogrendiklerimizi-degerlendirelim/1-sinif-12-hafta-degerlendirme-kapak.jpg'},
  {et:'Aralık',ad:'ÇEDES Panosu',adres:'/cedes-aralik-pano.html',gorsel:'/cedes-pano/aralik-duyarlilik-bitmis.jpg'}
 ];
@@ -14,6 +24,12 @@ var css='.bdi{background:#fff;border:2px solid var(--altin,#C08A2E);border-radiu
 '.bdi-kart{display:flex;flex-direction:column;text-decoration:none;color:var(--metin,#0E1D33);border:2px solid var(--cizgi,#8CA4C1);border-radius:12px;overflow:hidden;background:#fff}'+
 '.bdi-kart .on{aspect-ratio:1/1;position:relative;background:var(--acik,#E9EEF4)}'+
 '.bdi-kart .on img{position:absolute;left:7%;top:7%;width:86%;height:86%;object-fit:contain}'+
+'.bdi-kart .on img.dolu{left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}'+
+'.bdi-hikaye{max-width:720px;margin:26px auto 0;box-sizing:border-box;width:calc(100% - 20px);--altin:#C08A2E}'+
+'.bdi-hikaye .bdi-izgara{grid-template-columns:repeat(3,1fr);gap:10px}'+
+'body.kitapModu .bdi-hikaye{margin-bottom:140px}'+
+'@media(min-width:720px){.bdi-hikaye .bdi-izgara{gap:14px}.bdi-hikaye .on{aspect-ratio:4/3!important}}'+
+'@media print{.bdi-hikaye{display:none!important}}'+
 '.bdi-kart .gv{padding:6px 6px 8px;text-align:center}'+
 '.bdi-kart .et{display:block;font-size:9.5px;font-weight:700;color:var(--altin,#C08A2E);text-transform:uppercase}'+
 '.bdi-kart b{display:block;font-size:12px;line-height:1.25;color:var(--lac2,#16345C)}'+
@@ -22,8 +38,11 @@ var css='.bdi{background:#fff;border:2px solid var(--altin,#C08A2E);border-radiu
 var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
 var h='<h2>Bunlar da İşinize Yarar</h2><div class="bdi-izgara">';
 KARTLAR.forEach(function(k){
- h+='<a class="bdi-kart" href="'+k.adres+'"><div class="on"><img src="'+k.gorsel+'" alt="'+k.ad+' ön izleme" loading="lazy"></div><div class="gv"><span class="et">'+k.et+'</span><b>'+k.ad+'</b></div></a>';
+ h+='<a class="bdi-kart" href="'+k.adres+'"><div class="on"><img src="'+k.gorsel+'" alt="'+k.ad+' ön izleme"'+(k.doldur?' class="dolu"':'')+' loading="lazy"></div><div class="gv"><span class="et">'+k.et+'</span><b>'+k.ad+'</b></div></a>';
 });
 h+='</div><a class="bdi-ana" href="/">Bütün materyaller için ana sayfaya git</a>';
-yer.className='bdi'; yer.innerHTML=h;
+yer.className=hikaye?'bdi bdi-hikaye ekran':'bdi'; yer.innerHTML=h;
+/* Kitap modunda ekranın ortasındaki sayfa çevirme oku kartların üstüne binmesin */
+var ok=document.querySelector('.cevirBar');
+if(hikaye&&ok&&window.IntersectionObserver) new IntersectionObserver(function(e){ ok.style.visibility=e[e.length-1].isIntersecting?'hidden':''; },{rootMargin:'-44% 0px -44% 0px'}).observe(yer);
 })();
