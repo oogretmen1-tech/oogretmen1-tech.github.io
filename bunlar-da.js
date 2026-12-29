@@ -2,7 +2,7 @@
    Yeni fasikül ya da kitapçık çıkınca FASIKUL ve KITAPCIK satırlarını, ay değişince ÇEDES ve Dilimizin Zenginlikleri kartlarını güncelle. */
 (function(){
 var FASIKUL={et:'1. Sınıf · Yeni',ad:'Ç Sesi Fasikülü',adres:'/cc-sesi-fasikul.html',gorsel:'/sayfalar/cc-sesi-fasikul/s-01.jpg'};
-var KITAPCIK={et:'1. Sınıf · Yeni',ad:'Okuma Kitapçığı 15',adres:'/okuma-kitapcigi-15-a-n-e-t-i-l-o-k-u-r-ii-m-uu-s-oo-y-d-z.html',gorsel:'https://dijitalogretmen.org/dosyalar3/gorseller/sayfalar/okuma-kitapcigi-15-a-n-e-t-i-l-o-k-u-r-ii-m-uu-s-oo-y-d-z/s-01.jpg'};
+var KITAPCIK={et:'1. Sınıf · Yeni',ad:'Okuma Kitapçığı 16',adres:'/okuma-kitapcigi-16-a-n-e-t-i-l-o-k-u-r-ii-m-uu-s-oo-y-d-z-cc.html',gorsel:'https://dijitalogretmen.org/dosyalar3/gorseller/sayfalar/okuma-kitapcigi-16-a-n-e-t-i-l-o-k-u-r-ii-m-uu-s-oo-y-d-z-cc/s-01.jpg'};
 var hikaye=/elif-artik-okuyor/.test(location.pathname);
 var KARTLAR=hikaye?[
  FASIKUL,
