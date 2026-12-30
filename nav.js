@@ -45,6 +45,7 @@
     var kural = [
       [/fotokopi|calisma-kagidi|baskiya/, "?page=baskiya"],
       [/yillik-plan|yillik_plan/, "?page=yillikplanlar"],
+      [/zenginlikleri/, "?page=dz"],
       [/pano/, "?page=pano"],
       [/hikaye|kitap|masal/, "?page=hikaye"],
       [/siir/, "?page=siir"],
