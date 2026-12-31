@@ -555,6 +555,8 @@ window.doIndirAdi=window.doIndirAdi||function(u){var b=String(u||'').split('/').
     adaylar = adlar.map(function (k) { return adres.replace(/\/([^\/]*)$/, "/dosyalar2/" + k + "/$1"); }).concat(adaylar);
     /* 24 Aralık 2026'dan sonraki dosyalar "dosyalar3" deposunda */
     adaylar = adlar.map(function (k) { return adres.replace(/\/([^\/]*)$/, "/dosyalar3/" + k + "/$1"); }).concat(adaylar);
+    /* 31 Aralık 2026'dan sonraki dosyalar "dosyalar4" deposunda */
+    adaylar = adlar.map(function (k) { return adres.replace(/\/([^\/]*)$/, "/dosyalar4/" + k + "/$1"); }).concat(adaylar);
     adaylar.push(adres);
     /* Hepsine aynı anda bak, listedeki sıraya göre ilk bulunanı al */
     return Promise.all(adaylar.map(hazirDosyaDene)).then(function (bulunan) {
